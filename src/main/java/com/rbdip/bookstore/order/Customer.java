@@ -12,6 +12,12 @@ public class Customer {
     @Column(name = "customer_full_name", nullable = false)
     private String customerFullName;
 
+    @Column(name = "first_name", nullable = false)
+    private String firstName;
+
+    @Column(name = "last_name", nullable = false)
+    private String lastName;
+
     @Column(name = "customer_address")
     private String customerAddress;
 
@@ -39,4 +45,8 @@ public class Customer {
     public String getCustomerPhone() {
         return customerPhone;
     }
+
+    public String getFirstName() {return firstName;}
+
+    public String getLastName() {return lastName;}
 }
