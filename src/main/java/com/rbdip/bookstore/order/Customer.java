@@ -24,8 +24,10 @@ public class Customer {
     @Column(name = "customer_phone")
     private String customerPhone;
 
-    public Customer(String customerFullName, String customerAddress, String customerPhone) {
+    public Customer(String customerFullName, String firstName, String lastName, String customerAddress, String customerPhone) {
         this.customerFullName = customerFullName;
+        this.firstName = firstName;
+        this.lastName = lastName;
         this.customerAddress = customerAddress;
         this.customerPhone = customerPhone;
     }

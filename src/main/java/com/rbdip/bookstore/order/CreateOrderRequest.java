@@ -36,7 +36,12 @@ public record CreateOrderRequest(
         return quantity;
     }
 
+    String getFirstName(String customerFullName) {
+        return customerFullName.split(" ")[0];
+    }
 
-
+    String getLastName(String customerFullName) {
+        return customerFullName.split(" ")[1];
+    }
 
 }

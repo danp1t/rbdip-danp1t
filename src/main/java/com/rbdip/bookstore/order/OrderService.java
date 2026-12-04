@@ -62,7 +62,8 @@ public class OrderService {
     }
 
     private Order saveOrder(CreateOrderRequest request) {
-        Order order = new Order(new Customer(request.customerFullName(), request.customerAddress(), request.customerPhone()), "new");
+        Order order = new Order(new Customer(request.customerFullName(),
+                request.getFirstName(request.customerFullName()), request.getLastName(request.customerFullName()), request.customerAddress(), request.customerPhone()), "new");
         return orderRepository.save(order);
     }
 
