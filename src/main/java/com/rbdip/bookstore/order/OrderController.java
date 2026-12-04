@@ -50,6 +50,7 @@ public class OrderController {
                     List<OrderItem> items = orderItemService.findByOrderId(order.getId());
                     return Map.<String, Object>of(
                             "id", order.getId(),
+                            "customerFullName", order.getCustomer().getFirstName() + " " + order.getCustomer().getLastName(),
                             "firstName", order.getCustomer().getFirstName(),
                             "lastName", order.getCustomer().getLastName(),
                             "status", order.getStatus(),
