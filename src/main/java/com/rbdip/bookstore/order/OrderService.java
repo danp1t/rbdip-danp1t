@@ -4,6 +4,7 @@ import com.rbdip.bookstore.product.Product;
 import java.math.BigDecimal;
 import java.util.List;
 
+import com.rbdip.bookstore.product.ProductRepository;
 import com.rbdip.bookstore.product.ProductService;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -15,6 +16,7 @@ import org.springframework.transaction.annotation.Transactional;
 @Service
 public class OrderService {
     private final OrderRepository orderRepository;
+    private final CustomerRepository customerRepository;
 
     private final ProductService productService;
     private final OrderItemService orderItemService;
@@ -23,10 +25,12 @@ public class OrderService {
     public OrderService(
             ProductService productService,
             OrderRepository orderRepository,
+            CustomerRepository customerRepository,
             OrderItemService orderItemService) {
         this.productService = productService;
         this.orderRepository = orderRepository;
         this.orderItemService = orderItemService;
+        this.customerRepository = customerRepository;
     }
 
     @Transactional
@@ -62,8 +66,10 @@ public class OrderService {
     }
 
     private Order saveOrder(CreateOrderRequest request) {
-        Order order = new Order(new Customer(request.customerFullName(),
-                request.getFirstName(request.customerFullName()), request.getLastName(request.customerFullName()), request.customerAddress(), request.customerPhone()), "new");
+        Customer customer = new Customer(request.customerFullName(),
+                request.getFirstName(request.customerFullName()), request.getLastName(request.customerFullName()), request.customerAddress(), request.customerPhone());
+        customerRepository.save(customer);
+        Order order = new Order(customer, "new");
         return orderRepository.save(order);
     }
 
