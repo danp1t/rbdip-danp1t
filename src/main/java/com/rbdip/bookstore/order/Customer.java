@@ -9,7 +9,7 @@ public class Customer {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "customer_full_name", nullable = false)
+    @Column(name = "customer_full_name")
     private String customerFullName;
 
     @Column(name = "first_name", nullable = false)
