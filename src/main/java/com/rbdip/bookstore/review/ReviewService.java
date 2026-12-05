@@ -1,5 +1,4 @@
 package com.rbdip.bookstore.review;
-import com.rbdip.bookstore.review.OrderInfoPort;
 import java.util.List;
 import org.springframework.stereotype.Service;
 

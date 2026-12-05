@@ -4,7 +4,6 @@ import com.rbdip.bookstore.product.Product;
 import java.math.BigDecimal;
 import java.util.List;
 
-import com.rbdip.bookstore.product.ProductRepository;
 import com.rbdip.bookstore.product.ProductService;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;

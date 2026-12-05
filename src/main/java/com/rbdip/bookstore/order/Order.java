@@ -1,7 +1,6 @@
 package com.rbdip.bookstore.order;
 
 import jakarta.persistence.*;
-import org.hibernate.annotations.BatchSize;
 
 import java.time.Instant;
 
