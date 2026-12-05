@@ -1,9 +1,11 @@
 package com.rbdip.bookstore.order;
 
 import jakarta.persistence.*;
+import org.hibernate.annotations.BatchSize;
 
 @Entity
 @Table(name = "customers")
+@BatchSize(size = 50)
 public class Customer {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

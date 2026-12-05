@@ -19,7 +19,6 @@ public class Order {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @BatchSize(size = 50)
     @ManyToOne(fetch = FetchType.LAZY)
     private Customer customer;
 
