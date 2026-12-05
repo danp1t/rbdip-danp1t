@@ -113,7 +113,7 @@ class ReviewControllerTest {
 
         mockMvc.perform(get("/products/1/reviews"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$[0].comment").value(""));  // ← ключевая мутация
+                .andExpect(jsonPath("$[0].comment").value(""));
     }
 
     private static Review reviewWithId(Long id) {
