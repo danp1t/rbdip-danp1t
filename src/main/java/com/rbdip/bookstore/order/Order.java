@@ -1,6 +1,7 @@
 package com.rbdip.bookstore.order;
 
 import jakarta.persistence.*;
+import org.hibernate.annotations.BatchSize;
 
 import java.time.Instant;
 
@@ -18,7 +19,8 @@ public class Order {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @ManyToOne
+    @BatchSize(size = 50)
+    @ManyToOne(fetch = FetchType.LAZY)
     private Customer customer;
 
     @Column(nullable = false)
