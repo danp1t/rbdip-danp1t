@@ -20,4 +20,8 @@ public class OrderItemService {
     List<OrderItem> findByOrderId(Long id) {
         return orderItemRepository.findByOrderId(id);
     }
+
+    List<OrderItem> findAll() {
+        return orderItemRepository.findAll();
+    }
 }
