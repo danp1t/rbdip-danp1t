@@ -9,6 +9,6 @@ public class PriceNumberConstants {
 
 
     public static final Integer LIMIT_FOR_BIG_ORDER = 10;
-    public static final Integer BATCH_SIZE = 50;
+    public static final int BATCH_SIZE = 50;
     public static final Integer LIMIT_FOR_BIG_TOTAL = 1000;
 }
